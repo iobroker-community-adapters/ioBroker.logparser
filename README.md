@@ -77,8 +77,11 @@ Please use GitHub issues for this.
 Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column Log level). Then please get the logfile from disk (subdirectory "log" in ioBroker installation directory and not from Admin because Admin cuts the lines). If you do not like providing it in GitHub issue you can also send it to me via email (mcm57@gmx.at). Please add a reference to the relevant GitHub issue AND also describe what I see in the log at which time.
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+### 3.0.0 (2026-12-23)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (GermanBluefox) Missing translations in the configuration dialog have been added
 - (GermanBluefox) The adapter can only be installed from npm now, no longer directly from GitHub
@@ -89,10 +92,6 @@ Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column
 - (GermanBluefox) The logs of a filter can be exported to a text file with the new states `exportTxt` [#18](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/18)
 - (GermanBluefox) Emptying logs after some days stops now together with the instance
 
-<!--
-    Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
--->
 ### 2.5.0 (2026-05-09)
 - (iobroker-community-adapters) **ENHANCED**: Migrated linting to shared `@iobroker/eslint-config` base configuration
 - (copilot) Adapter requires node.js >= 22 now
@@ -116,11 +115,6 @@ Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column
 ### 2.2.2 (2024-01-20)
 
 -   (ciddi89) Fixed: missing space in one entry of global blacklist [#145](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/145)
-
-### 2.2.1 (2023-12-22)
-
--   (ciddi89) Fixed: Visualization tables was not working correctly [#97](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/97)
--   (ciddi89) Updated: Dependencies
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

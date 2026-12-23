@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "logparser",
-    "version": "2.5.0",
+    "version": "3.0.0",
     "news": {
+      "3.0.0": {
+        "en": "The adapter can only be installed from npm now, no longer directly from GitHub\nEntries of the global blacklist can be limited to a time of day\nThe logs of a filter can be exported to a text file with the new states `exportTxt`\nOption \"Remove only script.js\" no longer truncates messages which contain a dot\nFixed crashes caused by invalid JSON between `##{` and `}##` and by a merge text without `#`\nEmptying logs after some days stops now together with the instance\nMissing translations in the configuration dialog have been added\nAdapter requires node.js >= 22.19.0 now",
+        "de": "Der Adapter kann nur noch von npm installiert werden, nicht mehr direkt von GitHub\nEinträge der globalen Blacklist können auf eine Uhrzeit begrenzt werden\nDie Logs eines Filters können mit den neuen Datenpunkten `exportTxt` in eine Textdatei exportiert werden\nDie Option \"Entferne nur script.js\" kürzt keine Meldungen mehr, die einen Punkt enthalten\nAbstürze durch ungültiges JSON zwischen `##{` und `}##` und durch einen Merge-Text ohne `#` behoben\nDas Leeren der Logs nach einigen Tagen endet jetzt zusammen mit der Instanz\nFehlende Übersetzungen im Konfigurationsdialog wurden ergänzt\nDer Adapter benötigt jetzt node.js >= 22.19.0",
+        "ru": "Адаптер теперь можно установить только из npm, но не напрямую из GitHub\nЗаписи глобального чёрного списка можно ограничить временем суток\nЖурналы фильтра можно экспортировать в текстовый файл с помощью новых состояний `exportTxt`\nОпция \"Удалить только script.js\" больше не обрезает сообщения, содержащие точку\nИсправлены сбои из-за недопустимого JSON между `##{` и `}##` и из-за текста объединения без `#`\nОчистка журналов через несколько дней теперь прекращается вместе с экземпляром\nДобавлены недостающие переводы в диалоге настроек\nАдаптеру теперь требуется node.js >= 22.19.0",
+        "pt": "O adaptador só pode ser instalado a partir do npm, já não diretamente do GitHub\nAs entradas da lista negra global podem ser limitadas a uma hora do dia\nOs registos de um filtro podem ser exportados para um ficheiro de texto com os novos estados `exportTxt`\nA opção \"Remover apenas script.js\" já não corta mensagens que contêm um ponto\nCorrigidas falhas causadas por JSON inválido entre `##{` e `}##` e por um texto de junção sem `#`\nO esvaziamento dos registos após alguns dias termina agora juntamente com a instância\nForam adicionadas traduções em falta no diálogo de configuração\nO adaptador requer agora node.js >= 22.19.0",
+        "nl": "De adapter kan alleen nog vanuit npm worden geïnstalleerd, niet meer rechtstreeks vanuit GitHub\nItems van de globale zwarte lijst kunnen tot een tijdstip van de dag worden beperkt\nDe logs van een filter kunnen met de nieuwe states `exportTxt` naar een tekstbestand worden geëxporteerd\nDe optie \"Verwijder alleen script.js\" kort berichten met een punt niet meer in\nCrashes door ongeldige JSON tussen `##{` en `}##` en door een samenvoegtekst zonder `#` verholpen\nHet legen van logs na enkele dagen stopt nu samen met de instantie\nOntbrekende vertalingen in het configuratievenster zijn toegevoegd\nDe adapter vereist nu node.js >= 22.19.0",
+        "fr": "L'adaptateur ne peut plus être installé que depuis npm, et non plus directement depuis GitHub\nLes entrées de la liste noire globale peuvent être limitées à une plage horaire\nLes journaux d'un filtre peuvent être exportés dans un fichier texte avec les nouveaux états `exportTxt`\nL'option \"Supprimer uniquement script.js\" ne tronque plus les messages contenant un point\nCorrection de plantages causés par un JSON non valide entre `##{` et `}##` et par un texte de fusion sans `#`\nLe vidage des journaux après quelques jours s'arrête désormais avec l'instance\nLes traductions manquantes de la boîte de dialogue de configuration ont été ajoutées\nL'adaptateur nécessite désormais node.js >= 22.19.0",
+        "it": "L'adattatore può essere installato solo da npm, non più direttamente da GitHub\nLe voci della lista nera globale possono essere limitate a una fascia oraria\nI log di un filtro possono essere esportati in un file di testo con i nuovi stati `exportTxt`\nL'opzione \"Rimuovi solo script.js\" non tronca più i messaggi che contengono un punto\nCorretti gli arresti anomali causati da JSON non valido tra `##{` e `}##` e da un testo di unione senza `#`\nLo svuotamento dei log dopo alcuni giorni ora termina insieme all'istanza\nAggiunte le traduzioni mancanti nella finestra di configurazione\nL'adattatore richiede ora node.js >= 22.19.0",
+        "es": "El adaptador solo se puede instalar desde npm, ya no directamente desde GitHub\nLas entradas de la lista negra global se pueden limitar a una hora del día\nLos registros de un filtro se pueden exportar a un archivo de texto con los nuevos estados `exportTxt`\nLa opción \"Eliminar solo script.js\" ya no recorta los mensajes que contienen un punto\nCorregidos los fallos causados por JSON no válido entre `##{` y `}##` y por un texto de combinación sin `#`\nEl vaciado de los registros después de algunos días termina ahora junto con la instancia\nSe han añadido las traducciones que faltaban en el diálogo de configuración\nEl adaptador requiere ahora node.js >= 22.19.0",
+        "pl": "Adapter można teraz zainstalować tylko z npm, a nie bezpośrednio z GitHub\nWpisy globalnej czarnej listy można ograniczyć do pory dnia\nLogi filtra można wyeksportować do pliku tekstowego za pomocą nowych stanów `exportTxt`\nOpcja \"Usuń tylko script.js\" nie obcina już komunikatów zawierających kropkę\nNaprawiono awarie spowodowane nieprawidłowym JSON między `##{` a `}##` oraz tekstem scalania bez `#`\nOpróżnianie logów po kilku dniach kończy się teraz razem z instancją\nDodano brakujące tłumaczenia w oknie konfiguracji\nAdapter wymaga teraz node.js >= 22.19.0",
+        "uk": "Адаптер тепер можна встановити лише з npm, а не безпосередньо з GitHub\nЗаписи глобального чорного списку можна обмежити часом доби\nЖурнали фільтра можна експортувати в текстовий файл за допомогою нових станів `exportTxt`\nОпція \"Видаліть лише script.js\" більше не обрізає повідомлення, що містять крапку\nВиправлено збої через недійсний JSON між `##{` і `}##` та через текст об'єднання без `#`\nОчищення журналів через кілька днів тепер припиняється разом з екземпляром\nДодано відсутні переклади в діалозі налаштувань\nАдаптер тепер потребує node.js >= 22.19.0",
+        "zh-cn": "适配器现在只能从 npm 安装，不能再直接从 GitHub 安装\n全局黑名单的条目可以限定在一天中的某个时间段\n可以通过新的状态 `exportTxt` 将过滤器的日志导出为文本文件\n选项“仅删除 script.js”不再截断包含点号的消息\n修复了由 `##{` 和 `}##` 之间的无效 JSON 以及不含 `#` 的合并文本引起的崩溃\n几天后清空日志的任务现在会随实例一起停止\n补充了配置对话框中缺少的翻译\n适配器现在需要 node.js >= 22.19.0"
+      },
       "2.5.0": {
         "en": "**ENHANCED**: Migrated linting to shared `@iobroker/eslint-config` base configuration\nAdapter requires node.js >= 22 now\nAdapter requires admin >= 7.7.22 now\nAdapter requires js-controller >= 6.0.11 now\nAdapter requires admin >= 7.6.17 now",
         "de": "**ENHANCED**: Migrated lining to Shared `@iobroker/eslint-config` Basiskonfiguration\nAdapter benötigt node.js >= 22 jetzt\nAdapter benötigt admin >= 7.7.22 jetzt\nAdapter benötigt jetzt js-controller >= 6.0.11\nAdapter benötigt admin >= 7.6.17 jetzt",
@@ -80,19 +93,6 @@
         "pl": "Przewodnik: wsparcie i dodanie. Node v20x (ang.)\nAdded: Option to puste logowanie dla każdej parsery.",
         "uk": "Dropped: Node v14.x підтримка і додано: Підтримка Node v20.x\nДодано: Варіант порожній журнал для кожного правила парсера.",
         "zh-cn": "增 编: 无de v20.x 支持\n增删:为每一批规则选择空逻辑。."
-      },
-      "2.1.3": {
-        "en": "Updated: Dependencies",
-        "de": "Aktualisiert: Abhängigkeiten",
-        "ru": "Обновлено: зависимости",
-        "pt": "Atualizado: Dependências",
-        "nl": "Opgepast",
-        "fr": "Actualisé : dépenses",
-        "it": "Aggiornato: Dipendenze",
-        "es": "Actualizado: Dependencias",
-        "pl": "Zastrzeżenie: Zależność",
-        "uk": "Оновлено: Залежності",
-        "zh-cn": "更新:属地"
       }
     },
     "titleLang": {
