@@ -8,6 +8,7 @@ import {
     isPurgeDay,
     isWildcard,
     removePid,
+    removeScriptPath,
     stringConfigListToArray,
     stringMatchesList,
     tsToDateString,
@@ -438,9 +439,9 @@ class LogParser extends utils.Adapter {
                 msg = msg.replace(/script\.js\.[^:]*: /, '');
             }
 
-            // Remove 'script.js.Script_Name: '
-            if (msg.includes('script.js', 0) && this.config.removeOnlyScriptJs) {
-                msg = msg.slice(msg.lastIndexOf('.') + 1);
+            // Remove 'script.js.Folder.', but keep 'Script_Name: '
+            if (this.config.removeOnlyScriptJs) {
+                msg = removeScriptPath(msg);
             }
         }
 

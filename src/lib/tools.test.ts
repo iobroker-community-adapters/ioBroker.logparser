@@ -7,6 +7,7 @@ import {
     isPurgeDay,
     isWildcard,
     removePid,
+    removeScriptPath,
     stringConfigListToArray,
     stringMatchesList,
     tsToDateString,
@@ -82,6 +83,31 @@ describe('removePid', () => {
     it('does not change messages without process ID', () => {
         assert.equal(removePid('javascript.0 Text'), 'javascript.0 Text');
         assert.equal(removePid('Text'), 'Text');
+    });
+});
+
+describe('removeScriptPath', () => {
+    it('shows only the name of the script, not its folders (#21)', () => {
+        assert.equal(
+            removeScriptPath('javascript.0 script.js.VIS.Charts.Energie.pvForeCast: eine Warnung'),
+            'javascript.0 pvForeCast: eine Warnung',
+        );
+    });
+    it('keeps dots in the message (#352)', () => {
+        assert.equal(
+            removeScriptPath(
+                'script.js.Lampen_Displays._Switch_Status_Synch_: Lampe Ankleide Brightness von 80 auf 80 geändert. Quelle=javascript.0 Lampe_Ankleide_switch_State=true',
+            ),
+            '_Switch_Status_Synch_: Lampe Ankleide Brightness von 80 auf 80 geändert. Quelle=javascript.0 Lampe_Ankleide_switch_State=true',
+        );
+        assert.equal(removeScriptPath('javascript.0 script.js.Test: Wert 21.5'), 'javascript.0 Test: Wert 21.5');
+    });
+    it('handles script names without colon', () => {
+        assert.equal(removeScriptPath('Start javascript script.js.common.Test'), 'Start javascript Test');
+        assert.equal(removeScriptPath('Stop script script.js.common.Test.'), 'Stop script Test.');
+    });
+    it('does not change other messages', () => {
+        assert.equal(removeScriptPath('hm-rpc.0 Version 1.2.3: ok'), 'hm-rpc.0 Version 1.2.3: ok');
     });
 });
 

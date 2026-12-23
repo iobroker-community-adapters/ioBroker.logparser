@@ -127,6 +127,16 @@ export function removePid(msg: string): string {
 }
 
 /**
+ * Removes "script.js" and the folders of a script, but keeps its name and the whole message:
+ * `script.js.Folder.Script_Name: Text` => `Script_Name: Text`
+ *
+ * @param msg - the log message
+ */
+export function removeScriptPath(msg: string): string {
+    return msg.replace(/script\.js\.(?:[^\s:]*\.(?=[^\s:.]))?/, '');
+}
+
+/**
  * Reads the number of merged entries from the beginning of a message
  *
  * @param msg - log message, which may start with e.g. "[123 entries] "
