@@ -209,3 +209,30 @@ export function tsToDateString(ts: number, format: string, options: DateStringOp
 export function isPurgeDay(date: Date, days: number): boolean {
     return Number.isInteger(days) && days > 0 && (date.getDate() - 1) % days === 0;
 }
+
+/**
+ * Converts a time of the settings to the minute of the day
+ *
+ * @param time - "hh:mm"
+ * @param emptyValue - result if the time is empty
+ * @returns minutes since midnight, or undefined if the time is invalid
+ */
+export function parseTime(time: string | undefined, emptyValue: number): number | undefined {
+    if (!time?.trim()) {
+        return emptyValue;
+    }
+    const parts = time.trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+    return parts ? parseInt(parts[1], 10) * 60 + parseInt(parts[2], 10) : undefined;
+}
+
+/**
+ * Checks if the local time of a date is within a time span. Both ends belong to it.
+ *
+ * @param date - the date
+ * @param from - first minute of the day
+ * @param to - last minute of the day. If it is less than `from`, the time span goes past midnight.
+ */
+export function isInTimeSpan(date: Date, from: number, to: number): boolean {
+    const minute = date.getHours() * 60 + date.getMinutes();
+    return from <= to ? minute >= from && minute <= to : minute >= from || minute <= to;
+}

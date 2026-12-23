@@ -4,16 +4,26 @@ import {
     convertRegexpString,
     dateToLocalIsoString,
     getMergeNumber,
+    isInTimeSpan,
     isLikeEmpty,
     isPurgeDay,
     isWildcard,
+    parseTime,
     removePid,
     removeScriptPath,
     stringConfigListToArray,
     stringMatchesList,
     tsToDateString,
 } from './lib/tools';
-import type { JsonLogEntry, LogObject, ParserRule, Severity, UpdateTargets } from './lib/types';
+import type {
+    BlacklistCheck,
+    BlacklistEntry,
+    JsonLogEntry,
+    LogObject,
+    ParserRule,
+    Severity,
+    UpdateTargets,
+} from './lib/types';
 
 const FORBIDDEN_CHARS_TEXT = /[\][*,;'"`<>\\?]/g; // Several chars but allows spaces
 const FORBIDDEN_CHARS_NAME = /[\][*,;'"`<>\\\s?]/g; // Several chars and no spaces allowed
@@ -22,8 +32,8 @@ const MIN_UPDATE_INTERVAL = 2; // seconds
 const DEFAULT_UPDATE_INTERVAL = 20; // seconds
 
 class LogParser extends utils.Adapter {
-    /** The global blacklist of the settings */
-    private globalBlacklist: (RegExp | string)[] = [];
+    /** The active entries of the global blacklist */
+    private globalBlacklist: BlacklistCheck[] = [];
     /** Names of all active parser rules */
     private activeFilters: string[] = [];
     /** Selected filter of each visualization table: visualization.table0 = index 0, etc. */
@@ -419,7 +429,7 @@ class LogParser extends utils.Adapter {
             logObject.from === this.namespace || // never handle own logs to avoid endless loops
             isLikeEmpty(logObject.from) ||
             !SEVERITIES.includes(logObject.severity) ||
-            stringMatchesList(msg, this.globalBlacklist, false)
+            this.isGloballyBlacklisted(msg, logObject.ts)
         ) {
             msg = '';
         }
@@ -505,7 +515,7 @@ class LogParser extends utils.Adapter {
 
         for (const entry of this.config.globalBlacklist || []) {
             if (entry.active && !isLikeEmpty(entry.item)) {
-                this.globalBlacklist.push(convertRegexpString(entry.item));
+                this.addToGlobalBlacklist(entry);
             }
         }
 
@@ -514,6 +524,33 @@ class LogParser extends utils.Adapter {
             return false;
         }
         return true;
+    }
+
+    private addToGlobalBlacklist(entry: BlacklistEntry): void {
+        const from = parseTime(entry.timeFrom, 0);
+        const to = parseTime(entry.timeTo, 24 * 60 - 1);
+        if (from === undefined || to === undefined) {
+            // Rather show too many logs than hide them at the wrong time
+            this.log.warn(
+                `Global blacklist: "${entry.item}" is ignored, as the time "${entry.timeFrom || ''}" - "${entry.timeTo || ''}" is invalid. Use the format hh:mm.`,
+            );
+            return;
+        }
+        this.globalBlacklist.push({ expression: convertRegexpString(entry.item), from, to });
+    }
+
+    /**
+     * Checks a message against the entries of the global blacklist which are valid at the time of the log line
+     *
+     * @param msg - the log message
+     * @param ts - timestamp of the log line
+     */
+    private isGloballyBlacklisted(msg: string, ts: number): boolean {
+        const date = new Date(ts);
+        const expressions = this.globalBlacklist
+            .filter(entry => isInTimeSpan(date, entry.from, entry.to))
+            .map(entry => entry.expression);
+        return stringMatchesList(msg, expressions, false);
     }
 
     private checkText(option: 'txtToday' | 'txtYesterday', defaultText: string): string {

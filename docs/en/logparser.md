@@ -47,6 +47,8 @@ In the columns _Whitelist AND_, _Whitelist OR_, _Blacklist_, and _Clean_, both n
 If one of these phrases/terms is contained in a log line, then the log entry is ignored by this adapter, regardless of what is set in the parser rules (filter). Both string and regex are allowed. If string: it is checked for partial match, i.e. if you enter e.g. "echo", then every log line containing "echo" will be filtered out, also e.g. "Command sent to echo in kitchen".
 Please place regex between `/` and `/`, so that the adapter recognizes if it is a regexp.
 
+With "Time from" and "Time to" (format `hh:mm`) an entry is only used during this time, for example if a device reports errors every night between 02:00 and 02:15. Outside of this time the message is processed as usual. Both minutes belong to the time span. If "to" is before "from", the time span goes past midnight (e.g. 22:00 to 06:00). If only one field is filled in, the entry is used from or until this time. If both are empty, it is always used.
+
 In the column "Comment" you can comment/explain the respective entry as you like, for example so that you can later understand why you have set this blacklist entry.
 
 ## Tab "Expert Settings"

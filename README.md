@@ -85,6 +85,7 @@ Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column
 - (GermanBluefox) Fixed a crash caused by log messages with invalid JSON between `##{` and `}##`
 - (GermanBluefox) Fixed a crash when merging messages if the merge text of the settings contains no `#`
 - (crunchip77/GermanBluefox) Option "Remove only script.js" no longer truncates messages which contain a dot [#352](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/352)
+- (GermanBluefox) Entries of the global blacklist can be limited to a time of day [#196](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/196)
 - (GermanBluefox) Emptying logs after some days stops now together with the instance
 
 <!--

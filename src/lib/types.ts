@@ -31,6 +31,20 @@ export interface BlacklistEntry {
     item: string;
     /** Only for the user */
     comment: string;
+    /** The entry is only used from this time on, "hh:mm". Empty: from the beginning of the day. */
+    timeFrom?: string;
+    /** The entry is only used until the end of this minute, "hh:mm". Empty: until the end of the day. */
+    timeTo?: string;
+}
+
+/** Entry of the global blacklist, prepared for the check of log lines */
+export interface BlacklistCheck {
+    /** The converted expression */
+    expression: RegExp | string;
+    /** First minute of the day at which the entry is used */
+    from: number;
+    /** Last minute of the day at which the entry is used. Less than `from`: the time goes past midnight. */
+    to: number;
 }
 
 /**

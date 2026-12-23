@@ -142,5 +142,10 @@
     "severity, message, from, date": "severity, message, from, date",
     "updateIntTxt": "New incoming log entries are collected and regularly written to the states. This is to define the interval. Note: The states are only updated if there has been a change. However, from a performance point of view, it does not make sense to set an interval that is too short and less than 2 seconds is not allowed.",
     "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation"
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "Time from": "Time from",
+    "Time to": "Time to",
+    "hh:mm": "hh:mm",
+    "Use the format hh:mm": "Use the format hh:mm",
+    "Ignore the message only during this time. Empty: always": "Ignore the message only during this time. Empty: always"
 }

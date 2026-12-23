@@ -3,9 +3,11 @@ import {
     convertRegexpString,
     dateToLocalIsoString,
     getMergeNumber,
+    isInTimeSpan,
     isLikeEmpty,
     isPurgeDay,
     isWildcard,
+    parseTime,
     removePid,
     removeScriptPath,
     stringConfigListToArray,
@@ -167,5 +169,45 @@ describe('isPurgeDay', () => {
     });
     it('ignores invalid intervals', () => {
         assert.deepEqual([...purgeDays(0), ...purgeDays(-1), ...purgeDays(1.5)], []);
+    });
+});
+
+describe('parseTime', () => {
+    it('converts hours and minutes', () => {
+        assert.equal(parseTime('00:00', -1), 0);
+        assert.equal(parseTime(' 2:05 ', -1), 125);
+        assert.equal(parseTime('23:59', -1), 1439);
+    });
+    it('uses the given value if the time is empty', () => {
+        assert.equal(parseTime(undefined, 7), 7);
+        assert.equal(parseTime(' ', 7), 7);
+    });
+    it('rejects invalid times', () => {
+        for (const time of ['24:00', '12:60', '12', '2-3', '12:5', 'abc']) {
+            assert.equal(parseTime(time, 0), undefined, time);
+        }
+    });
+});
+
+describe('isInTimeSpan', () => {
+    const check = (time: string, from: string, to: string): boolean =>
+        isInTimeSpan(new Date(`2026-12-23T${time}`), parseTime(from, 0) as number, parseTime(to, 1439) as number);
+
+    it('includes both ends', () => {
+        assert.equal(check('01:59:59', '02:00', '03:00'), false);
+        assert.equal(check('02:00:00', '02:00', '03:00'), true);
+        assert.equal(check('03:00:59', '02:00', '03:00'), true);
+        assert.equal(check('03:01:00', '02:00', '03:00'), false);
+    });
+    it('goes past midnight', () => {
+        assert.equal(check('23:30:00', '22:00', '06:00'), true);
+        assert.equal(check('05:00:00', '22:00', '06:00'), true);
+        assert.equal(check('12:00:00', '22:00', '06:00'), false);
+    });
+    it('is open without start or end', () => {
+        assert.equal(check('00:00:00', '', ''), true);
+        assert.equal(check('23:59:59', '', ''), true);
+        assert.equal(check('07:00:00', '', '06:00'), false);
+        assert.equal(check('07:00:00', '06:00', ''), true);
     });
 });

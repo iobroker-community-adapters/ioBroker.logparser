@@ -56,6 +56,8 @@ Falls einer dieser Satzteile/Begriffe in einer Logzeile enthalten ist, dann wird
 
 Regex bitte zwischen `/` und `/` setzen, damit erkennt der Adapter, ob es sich um eine Regexp handelt.
 
+Mit "Uhrzeit von" und "Uhrzeit bis" (Format `hh:mm`) gilt ein Eintrag nur in dieser Zeit, z.B. wenn ein Gerät jede Nacht zwischen 02:00 und 02:15 Fehler meldet. Außerhalb dieser Zeit wird die Meldung normal übernommen. Beide Minuten gehören noch dazu. Liegt "bis" vor "von", geht der Zeitraum über Mitternacht (z.B. 22:00 bis 06:00). Ist nur ein Feld ausgefüllt, gilt der Eintrag ab bzw. bis zu dieser Uhrzeit. Sind beide leer, gilt er immer.
+
 In der Spalte "Kommentar" kannst du beliebig den jeweiligen Eintrag kommentieren/erklären, etwa damit du später nachvollziehen kannst, warum du diesen Blacklist-Eintrag gesetzt hast.
 
 ## Registerkarte "Experten-Einstellungen"

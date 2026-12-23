@@ -142,5 +142,10 @@
     "severity, message, from, date": "严重性、消息、来源、日期",
     "updateIntTxt": "新进入的记录条目是收集并且经常写入国家。 这是限定的时间间隔。 注：该国仅仅是更新，如果已有所改变。 然而，从业绩的观点，它不是有意义的设定的时间间隔太短，不超过2秒钟是不允许的。",
     "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation"
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "Time from": "开始时间",
+    "Time to": "结束时间",
+    "hh:mm": "hh:mm",
+    "Use the format hh:mm": "请使用 hh:mm 格式",
+    "Ignore the message only during this time. Empty: always": "仅在此时间段内忽略该消息。留空：始终忽略"
 }

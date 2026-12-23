@@ -142,5 +142,10 @@
     "severity, message, from, date": "gravedad, mensaje, desde, fecha",
     "updateIntTxt": "Las nuevas entradas de registro entrantes se recopilan y se escriben regularmente en los estados. ",
     "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation"
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "Time from": "Hora desde",
+    "Time to": "Hora hasta",
+    "hh:mm": "hh:mm",
+    "Use the format hh:mm": "Utilice el formato hh:mm",
+    "Ignore the message only during this time. Empty: always": "Ignorar el mensaje solo durante este tiempo. Vacío: siempre"
 }

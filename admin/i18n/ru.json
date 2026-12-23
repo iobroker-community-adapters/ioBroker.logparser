@@ -142,5 +142,10 @@
     "severity, message, from, date": "серьезность, сообщение, от, дата",
     "updateIntTxt": "Новые входящие записи журнала собираются и регулярно записываются в штаты. ",
     "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation"
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "Time from": "Время с",
+    "Time to": "Время до",
+    "hh:mm": "hh:mm",
+    "Use the format hh:mm": "Используйте формат hh:mm",
+    "Ignore the message only during this time. Empty: always": "Игнорировать сообщение только в это время. Пусто: всегда"
 }

@@ -142,5 +142,10 @@
     "severity, message, from, date": "sévérité, message, de, date",
     "updateIntTxt": "De nouvelles entrées de journal entrantes sont collectées et régulièrement écrites aux États. ",
     "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation"
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "Time from": "Heure de",
+    "Time to": "Heure à",
+    "hh:mm": "hh:mm",
+    "Use the format hh:mm": "Utilisez le format hh:mm",
+    "Ignore the message only during this time. Empty: always": "Ignorer le message uniquement pendant cette période. Vide : toujours"
 }

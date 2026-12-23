@@ -142,5 +142,10 @@
     "severity, message, from, date": "серйозність, повідомлення, від, дата",
     "updateIntTxt": "Нові вхідні записи журналу збираються та регулярно записуються до штатів. Це для визначення інтервалу. Примітка. Стани оновлюються, лише якщо відбулися зміни. Однак, з точки зору продуктивності, немає сенсу встановлювати надто короткий інтервал, і менш ніж 2 секунди не допускається.",
     "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation"
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "Time from": "Час з",
+    "Time to": "Час до",
+    "hh:mm": "hh:mm",
+    "Use the format hh:mm": "Використовуйте формат hh:mm",
+    "Ignore the message only during this time. Empty: always": "Ігнорувати повідомлення лише в цей час. Порожньо: завжди"
 }
