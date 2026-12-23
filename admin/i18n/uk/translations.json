@@ -137,10 +137,5 @@
     "Remove (COMPACT)": "Видалити (COMPACT)",
     "How many different JSON tables do you need?": "Скільки різних таблиць JSON вам потрібно?",
     "Choose the format of the date in the tables (e.g. #DD.MM.# hh:mm)": "Виберіть формат дати в таблицях (наприклад, #ДД.ММ.# год:хх)",
-    "Empty after days": "Порожньо через дні",
-    "in seconds": "у секундах",
-    "From": "Від",
-    "Message": "Повідомлення",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
-    "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation"
+    "Empty after days": "Порожньо через дні"
 }

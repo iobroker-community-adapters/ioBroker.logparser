@@ -137,10 +137,5 @@
     "Remove (COMPACT)": "Supprimer (COMPACT)",
     "How many different JSON tables do you need?": "De combien de tables JSON différentes avez-vous besoin ?",
     "Choose the format of the date in the tables (e.g. #DD.MM.# hh:mm)": "Choisissez le format de la date dans les tableaux (ex. #JJ.MM.# hh:mm)",
-    "Empty after days": "Vide après des jours",
-    "in seconds": "en secondes",
-    "From": "De",
-    "Message": "Message",
-    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
-    "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation"
+    "Empty after days": "Vide après des jours"
 }
