@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import {
+    convertRegexpString,
+    dateToLocalIsoString,
+    getMergeNumber,
+    isLikeEmpty,
+    isWildcard,
+    removePid,
+    stringConfigListToArray,
+    stringMatchesList,
+    tsToDateString,
+} from './tools';
+
+describe('isLikeEmpty', () => {
+    it('treats undefined, null, spaces, single quotes and brackets as empty', () => {
+        for (const value of [undefined, null, '', '   ', "''", '[]', [], ['']]) {
+            assert.equal(isLikeEmpty(value), true, JSON.stringify(value));
+        }
+    });
+    it('treats numbers, texts and filled lists as not empty', () => {
+        for (const value of [0, 5, false, 'a', ['a'], [/a/], {}]) {
+            assert.equal(isLikeEmpty(value), false, JSON.stringify(value));
+        }
+    });
+});
+
+describe('convertRegexpString', () => {
+    it('converts a regular expression with flags', () => {
+        assert.deepEqual(convertRegexpString('/^ab+c$/i'), /^ab+c$/i);
+    });
+    it('escapes a plain string', () => {
+        assert.deepEqual(convertRegexpString('a.b (c)', true), /a\.b \(c\)/g);
+    });
+    it('returns the error of an invalid expression as string', () => {
+        assert.match(convertRegexpString('/[z-a]/') as string, /^Regex Error: SyntaxError/);
+    });
+});
+
+describe('stringConfigListToArray', () => {
+    it('returns an empty list without input', () => {
+        assert.deepEqual(stringConfigListToArray(undefined), { list: [], errors: [] });
+        assert.deepEqual(stringConfigListToArray(' '), { list: [], errors: [] });
+    });
+    it('splits at commas, but not within quantifiers', () => {
+        assert.deepEqual(stringConfigListToArray('/fo{1,2}/, ABC,+++').list, [/fo{1,2}/, /ABC/, /\+\+\+/]);
+    });
+    it('separates valid and invalid expressions', () => {
+        const { list, errors } = stringConfigListToArray('ABC, /[z-a]/');
+        assert.deepEqual(list, [/ABC/]);
+        assert.equal(errors.length, 1);
+    });
+});
+
+describe('stringMatchesList', () => {
+    it('never matches an empty list', () => {
+        assert.equal(stringMatchesList('abc', [], true), false);
+        assert.equal(stringMatchesList('abc', [], false), false);
+    });
+    it('checks for all or for one match', () => {
+        assert.equal(stringMatchesList('abc', [/a/, 'x'], true), false);
+        assert.equal(stringMatchesList('abc', [/a/, 'x'], false), true);
+        assert.equal(stringMatchesList('abc', [/a/, 'bc'], true), true);
+    });
+});
+
+describe('isWildcard', () => {
+    it('accepts an empty list and a single *', () => {
+        assert.equal(isWildcard([]), true);
+        assert.equal(isWildcard(stringConfigListToArray('*').list), true);
+    });
+    it('rejects everything else', () => {
+        assert.equal(isWildcard(stringConfigListToArray('*, a').list), false);
+        assert.equal(isWildcard(stringConfigListToArray('a*').list), false);
+    });
+});
+
+describe('removePid', () => {
+    it('removes only the process ID after the instance', () => {
+        assert.equal(removePid('javascript.0 (123) Text (456) Text'), 'javascript.0 Text (456) Text');
+    });
+    it('does not change messages without process ID', () => {
+        assert.equal(removePid('javascript.0 Text'), 'javascript.0 Text');
+        assert.equal(removePid('Text'), 'Text');
+    });
+});
+
+describe('getMergeNumber', () => {
+    it('reads the number of entries', () => {
+        assert.equal(getMergeNumber('[12 Einträge] Text', '[# Einträge] '), 12);
+    });
+    it('returns -1 without number', () => {
+        assert.equal(getMergeNumber('Text 12', '[# Einträge] '), -1);
+    });
+});
+
+describe('tsToDateString', () => {
+    const options = { replaceToday: true, txtToday: 'Heute', txtYesterday: 'Gestern' };
+    const format = '#DD.MM.YYYY# hh:mm:ss.ms';
+    const daysAgo = (days: number): Date => {
+        const date = new Date();
+        date.setDate(date.getDate() - days);
+        date.setHours(9, 8, 7, 6);
+        return date;
+    };
+
+    it('replaces the date of today and yesterday', () => {
+        assert.equal(tsToDateString(daysAgo(0).getTime(), format, options), 'Heute 09:08:07.006');
+        assert.equal(tsToDateString(daysAgo(1).getTime(), format, options), 'Gestern 09:08:07.006');
+    });
+    it('uses default texts', () => {
+        const empty = { replaceToday: true, txtToday: '', txtYesterday: '' };
+        assert.equal(tsToDateString(daysAgo(0).getTime(), '#DD# hh', empty), 'Today 09');
+        assert.equal(tsToDateString(daysAgo(1).getTime(), '#DD# hh', empty), 'Yesterday 09');
+    });
+    it('formats older dates and removes the #', () => {
+        const ts = new Date(2020, 1, 3, 14, 5, 6, 78).getTime();
+        assert.equal(tsToDateString(ts, format, options), '03.02.2020 14:05:06.078');
+        assert.equal(tsToDateString(ts, 'YY-MM', options), '20-02');
+    });
+    it('does not replace the date if this is deactivated', () => {
+        const date = daysAgo(0);
+        assert.equal(
+            tsToDateString(date.getTime(), '#YYYY-MM-DD#', { ...options, replaceToday: false }),
+            dateToLocalIsoString(date).substring(0, 10),
+        );
+    });
+});

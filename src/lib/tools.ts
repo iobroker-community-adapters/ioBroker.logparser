@@ -1,0 +1,190 @@
+/** Result of {@link stringConfigListToArray} */
+export interface RegexList {
+    /** All valid expressions */
+    list: RegExp[];
+    /** Messages of the expressions which are no valid regular expression */
+    errors: string[];
+}
+
+/** Options for {@link tsToDateString} */
+export interface DateStringOptions {
+    /** Replace the part between two # with the texts for today and yesterday */
+    replaceToday: boolean;
+    /** Text for today, e.g. "Today" */
+    txtToday: string;
+    /** Text for yesterday, e.g. "Yesterday" */
+    txtYesterday: string;
+}
+
+/**
+ * Checks if a value is undefined, null or empty.
+ * Strings and arrays which contain only spaces, single quotes or square brackets are considered empty too.
+ *
+ * @param value - any value, typically a string, an array or a number
+ */
+export function isLikeEmpty(value: unknown): boolean {
+    if (value === undefined || value === null) {
+        return true;
+    }
+    return JSON.stringify(value).replace(/[\s"'[\]]+/g, '') === '';
+}
+
+/**
+ * Escapes a string, so it can be used as a literal part of a regular expression
+ *
+ * @param text - the text to escape
+ */
+export function escapeRegExp(text: string): string {
+    return text.replace(/[.*+\-?^${}()|[\]\\]/g, '\\$&'); // $& means the whole matched string
+}
+
+/**
+ * Converts an expression of the settings into a regular expression.
+ * The settings allow both plain strings (`Hello world!`) and regular expressions as string (`/.*Hello$/i`).
+ *
+ * @param input - the expression
+ * @param addGlobal - add the flag "g" to a plain string, so all occurrences match
+ * @returns the regular expression, or a string starting with "Regex Error: " if it is invalid
+ */
+export function convertRegexpString(input: string, addGlobal = false): RegExp | string {
+    const regParts = input.match(/^\/(.*?)\/([gim]*)$/);
+    if (regParts) {
+        // The input has delimiters and flags, so it is a regular expression
+        try {
+            return new RegExp(regParts[1], regParts[2]);
+        } catch (err) {
+            return `Regex Error: ${err}`;
+        }
+    }
+    return new RegExp(escapeRegExp(input), addGlobal ? 'g' : '');
+}
+
+/**
+ * Converts a comma-separated list of the settings into regular expressions.
+ * The list can contain both plain strings and regular expressions, e.g. `/script.js.[^:]*: /, ABC, +++`
+ *
+ * @param input - the comma-separated list
+ * @param addGlobal - add the flag "g" to plain strings
+ */
+export function stringConfigListToArray(input: string | undefined, addGlobal = false): RegexList {
+    const result: RegexList = { list: [], errors: [] };
+    if (input === undefined || isLikeEmpty(input)) {
+        return result;
+    }
+
+    // Do not use split(','), as it would also split regular expressions with quantifiers like {1,2}
+    // See https://github.com/Mic-M/ioBroker.logparser/issues/15 and https://stackoverflow.com/a/11444046
+    const items = input.replace(/,\s/g, ',').match(/([^{,]*((\{[^}]*\})*))+/g) || [];
+    for (const item of items) {
+        if (!item) {
+            continue;
+        }
+        const converted = convertRegexpString(item, addGlobal);
+        if (typeof converted === 'string') {
+            result.errors.push(converted);
+        } else {
+            result.list.push(converted);
+        }
+    }
+    return result;
+}
+
+/**
+ * Checks a string against a list of strings and regular expressions
+ *
+ * @param text - the string to check
+ * @param list - strings and regular expressions
+ * @param all - true: all items must match, false: one match is enough
+ */
+export function stringMatchesList(text: string, list: (RegExp | string)[], all: boolean): boolean {
+    if (isLikeEmpty(list)) {
+        return false;
+    }
+    const matches = (item: RegExp | string): boolean =>
+        typeof item === 'string' ? text.includes(item) : text.match(item) !== null;
+
+    return all ? list.every(matches) : list.some(matches);
+}
+
+/**
+ * Checks if a whitelist allows everything, i.e. if it is empty or contains only "*"
+ *
+ * @param list - the converted whitelist
+ */
+export function isWildcard(list: RegExp[]): boolean {
+    // The user entered "*", which was escaped to "\*"
+    return !list.length || (list.length === 1 && list[0].source.replace(/[/\\]/g, '') === '*');
+}
+
+/**
+ * Removes the process ID, which js-controller adds to the message: `javascript.0 (123) Text` => `javascript.0 Text`
+ *
+ * @param msg - the log message
+ */
+export function removePid(msg: string): string {
+    const parts = msg.match(/^(\S+)\s(.*)/);
+    return parts ? `${parts[1]} ${parts[2].replace(/^\([0-9]{1,9}\)\s/, '')}` : msg;
+}
+
+/**
+ * Reads the number of merged entries from the beginning of a message
+ *
+ * @param msg - log message, which may start with e.g. "[123 entries] "
+ * @param txtMerge - the text of the settings with # as placeholder for the number, e.g. "[# entries] "
+ * @returns the number, or -1 if the message has none
+ */
+export function getMergeNumber(msg: string, txtMerge: string): number {
+    const [before, after] = txtMerge.split('#');
+    const matches = new RegExp(`${escapeRegExp(before)}(\\d+)${escapeRegExp(after)}.*`).exec(msg);
+    return matches ? parseInt(matches[1], 10) : -1;
+}
+
+/**
+ * Converts a date to an ISO string in local time. `toISOString()` always uses UTC.
+ *
+ * @param date - the date
+ * @returns string like "2015-01-26T06:40:36.181", without trailing Z
+ */
+export function dateToLocalIsoString(date: Date): string {
+    const timezoneOffset = date.getTimezoneOffset() * 60000; // offset in milliseconds
+    return new Date(date.getTime() - timezoneOffset).toISOString().slice(0, -1);
+}
+
+/**
+ * Converts a timestamp to a formatted string
+ *
+ * @param ts - the timestamp
+ * @param format - e.g. "#DD.MM.YYYY# hh:mm:ss.ms". The part between two # is replaced with "Today" or "Yesterday" if this is activated.
+ * @param options - texts for today and yesterday
+ */
+export function tsToDateString(ts: number, format: string, options: DateStringOptions): string {
+    const date = new Date(ts);
+    const iso = dateToLocalIsoString(date); // like: '2020-02-20T19:52:13.634'
+    let result = format;
+
+    if (options.replaceToday) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const day = date.toLocaleDateString();
+
+        if (day === new Date().toLocaleDateString()) {
+            result = result.replace(/#.*?#/, isLikeEmpty(options.txtToday) ? 'Today' : options.txtToday);
+        } else if (day === yesterday.toLocaleDateString()) {
+            result = result.replace(/#.*?#/, isLikeEmpty(options.txtYesterday) ? 'Yesterday' : options.txtYesterday);
+        } else {
+            result = result.replace(/#/g, '');
+        }
+    } else {
+        result = result.replace(/#/g, '');
+    }
+
+    return result
+        .replace('YYYY', iso.substring(0, 4))
+        .replace('YY', iso.substring(2, 4))
+        .replace('MM', iso.substring(5, 7))
+        .replace('DD', iso.substring(8, 10))
+        .replace('hh', iso.substring(11, 13))
+        .replace('mm', iso.substring(14, 16))
+        .replace('ss', iso.substring(17, 19))
+        .replace('ms', iso.substring(20, 23));
+}
