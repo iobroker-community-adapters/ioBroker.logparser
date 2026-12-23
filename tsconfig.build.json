@@ -1,0 +1,9 @@
+// Specialized tsconfig to only compile the adapter code in src without the tests
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": ["src/**/*.test.ts"]
+}
