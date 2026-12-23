@@ -4,6 +4,7 @@ import {
     dateToLocalIsoString,
     getMergeNumber,
     isLikeEmpty,
+    isPurgeDay,
     isWildcard,
     removePid,
     stringConfigListToArray,
@@ -91,6 +92,9 @@ describe('getMergeNumber', () => {
     it('returns -1 without number', () => {
         assert.equal(getMergeNumber('Text 12', '[# Einträge] '), -1);
     });
+    it('accepts a text without #', () => {
+        assert.equal(getMergeNumber('Mehrfach: Text', 'Mehrfach: '), -1);
+    });
 });
 
 describe('tsToDateString', () => {
@@ -123,5 +127,19 @@ describe('tsToDateString', () => {
             tsToDateString(date.getTime(), '#YYYY-MM-DD#', { ...options, replaceToday: false }),
             dateToLocalIsoString(date).substring(0, 10),
         );
+    });
+});
+
+describe('isPurgeDay', () => {
+    const purgeDays = (days: number): number[] =>
+        Array.from({ length: 31 }, (_, i) => i + 1).filter(day => isPurgeDay(new Date(2026, 11, day), days));
+
+    it('starts on the 1st of the month', () => {
+        assert.deepEqual(purgeDays(7), [1, 8, 15, 22, 29]);
+        assert.deepEqual(purgeDays(40), [1]);
+        assert.equal(purgeDays(1).length, 31);
+    });
+    it('ignores invalid intervals', () => {
+        assert.deepEqual([...purgeDays(0), ...purgeDays(-1), ...purgeDays(1.5)], []);
     });
 });

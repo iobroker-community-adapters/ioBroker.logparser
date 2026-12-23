@@ -1,11 +1,11 @@
 import * as utils from '@iobroker/adapter-core';
-import { scheduleJob } from 'node-schedule';
 import { getStateDefinitions } from './lib/objects';
 import {
     convertRegexpString,
     dateToLocalIsoString,
     getMergeNumber,
     isLikeEmpty,
+    isPurgeDay,
     isWildcard,
     removePid,
     stringConfigListToArray,
@@ -31,6 +31,8 @@ class LogParser extends utils.Adapter {
     private jsonKeys: string[] = [];
     /** All collected logs per filter, the newest first */
     private allLogs: Record<string, JsonLogEntry[]> = {};
+    /** Interval in days for emptying the log of a filter */
+    private purgeIntervals: Record<string, number> = {};
     private timerMidnight: ioBroker.Timeout | undefined;
     private timerUpdateStates: ioBroker.Timeout | undefined;
     private unloaded = false;
@@ -131,7 +133,7 @@ class LogParser extends utils.Adapter {
     }
 
     /**
-     * Updates "Today" and "Yesterday" every midnight
+     * Empties logs and updates "Today" and "Yesterday" every midnight
      */
     private callAtMidnight(): void {
         this.clearTimeout(this.timerMidnight);
@@ -144,6 +146,7 @@ class LogParser extends utils.Adapter {
         this.log.debug(`Next update of "Today/Yesterday" at 00:00:01, which is in ${msToMidnight}ms.`);
         this.timerMidnight = this.setTimeout(async () => {
             this.log.debug('It is midnight: update "Today/Yesterday"');
+            await this.purgeLogs(midnight);
             await this.updateTodayYesterday();
             this.callAtMidnight(); // Set again for the next midnight
         }, msToMidnight);
@@ -283,11 +286,15 @@ class LogParser extends utils.Adapter {
         // Syntax: 'This is a log message ##{"message":"Individual msg", "from":"other source"}##'
         const individual = newLog.message.match(/##(\{\s?".*"\s?\})##/);
         if (individual) {
-            const replacer = JSON.parse(individual[1]) as Partial<LogObject>;
-            newLog.date = replacer.date ?? newLog.date;
-            newLog.severity = replacer.severity ?? newLog.severity;
-            newLog.from = replacer.from ?? newLog.from;
-            newLog.message = replacer.message ?? newLog.message;
+            try {
+                const replacer = JSON.parse(individual[1]) as Partial<LogObject>;
+                newLog.date = replacer.date ?? newLog.date;
+                newLog.severity = replacer.severity ?? newLog.severity;
+                newLog.from = replacer.from ?? newLog.from;
+                newLog.message = replacer.message ?? newLog.message;
+            } catch (error) {
+                this.log.debug(`Filter ${filterName}: message is used as it is, no valid JSON: ${error.message}`);
+            }
         }
 
         const maxLength = parseInt(String(rule.maxLength), 10);
@@ -543,10 +550,8 @@ class LogParser extends utils.Adapter {
                 errors.push('Removed forbidden chars of filter name, and name now results in length = 0.');
             }
             if (rule.scheduleDays) {
-                this.log.debug(
-                    `Found time for delete ${name} log after ${rule.scheduleDays} day(s). Starting cron job.`,
-                );
-                this.deleteLog(name, rule.scheduleDays);
+                this.log.debug(`Found time for delete ${name} log after ${rule.scheduleDays} day(s).`);
+                this.purgeIntervals[name] = rule.scheduleDays;
             }
         }
         return errors;
@@ -584,16 +589,17 @@ class LogParser extends utils.Adapter {
     }
 
     /**
-     * Empties the log of a filter regularly
+     * Empties the logs of all filters whose interval has elapsed
      *
-     * @param filterName - name of the filter
-     * @param days - interval in days
+     * @param date - the day which has just begun
      */
-    private deleteLog(filterName: string, days: number): void {
-        scheduleJob(`0 0 */${days} * *`, async () => {
-            this.log.info(`Reached ${days} day(s) to delete ${filterName} log`);
-            await this.emptyJson(filterName);
-        });
+    private async purgeLogs(date: Date): Promise<void> {
+        for (const [filterName, days] of Object.entries(this.purgeIntervals)) {
+            if (isPurgeDay(date, days)) {
+                this.log.info(`Reached ${days} day(s) to delete ${filterName} log`);
+                await this.emptyJson(filterName);
+            }
+        }
     }
 
     /**

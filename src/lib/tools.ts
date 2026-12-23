@@ -134,7 +134,7 @@ export function removePid(msg: string): string {
  * @returns the number, or -1 if the message has none
  */
 export function getMergeNumber(msg: string, txtMerge: string): number {
-    const [before, after] = txtMerge.split('#');
+    const [before, after = ''] = txtMerge.split('#'); // the user may have removed the #
     const matches = new RegExp(`${escapeRegExp(before)}(\\d+)${escapeRegExp(after)}.*`).exec(msg);
     return matches ? parseInt(matches[1], 10) : -1;
 }
@@ -187,4 +187,15 @@ export function tsToDateString(ts: number, format: string, options: DateStringOp
         .replace('mm', iso.substring(14, 16))
         .replace('ss', iso.substring(17, 19))
         .replace('ms', iso.substring(20, 23));
+}
+
+/**
+ * Checks if a log has to be emptied on this day: on the 1st of the month and then every x days,
+ * like the cron expression `0 0 *\/x * *`
+ *
+ * @param date - the day
+ * @param days - interval in days
+ */
+export function isPurgeDay(date: Date, days: number): boolean {
+    return Number.isInteger(days) && days > 0 && (date.getDate() - 1) % days === 0;
 }
