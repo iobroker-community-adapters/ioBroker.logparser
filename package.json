@@ -41,23 +41,25 @@
     "ts-node": "^10.9.2",
     "typescript": "~6.0.3"
   },
-  "main": "main.js",
+  "main": "build/main.js",
   "files": [
-    "admin{,/!(src)/**}/!(tsconfig|tsconfig.*|.eslintrc).json",
-    "admin{,/!(src)/**}/*.{html,css,png,svg,jpg,js}",
-    "lib/",
-    "www/",
+    "admin/",
+    "build/",
     "accessories/",
     "io-package.json",
     "LICENSE",
-    "main.js"
+    "!admin/tsconfig.json",
+    "!admin/admin.d.ts"
   ],
   "scripts": {
-    "test:js": "mocha --opts test/mocha.custom.opts",
+    "prebuild": "rimraf build",
+    "build": "tsc -p tsconfig.build.json",
+    "watch": "tsc -p tsconfig.build.json --watch",
+    "check": "tsc -p tsconfig.json",
+    "test:unit": "mocha --config test/mocharc.custom.json \"src/**/*.test.ts\"",
     "test:package": "mocha test/package --exit",
-    "test:unit": "mocha test/unit --exit",
     "test:integration": "mocha test/integration --exit",
-    "test": "npm run test:js && npm run test:package",
+    "test": "npm run test:unit && npm run test:package",
     "lint": "eslint -c eslint.config.mjs .",
     "release": "release-script",
     "translate": "translate-adapter"

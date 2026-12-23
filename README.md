@@ -81,6 +81,7 @@ Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (GermanBluefox) Missing translations in the configuration dialog have been added
+- (GermanBluefox) The adapter can only be installed from npm now, no longer directly from GitHub
 
 <!--
     Placeholder for the next version (at the beginning of the line):
