@@ -137,5 +137,10 @@
     "Remove (COMPACT)": "Verwijderen (COMPACT)",
     "How many different JSON tables do you need?": "Hoeveel verschillende JSON-tabellen heb je nodig?",
     "Choose the format of the date in the tables (e.g. #DD.MM.# hh:mm)": "Kies het formaat van de datum in de tabellen (bijv. #DD.MM.# hh:mm)",
-    "Empty after days": "Leeg na dagen"
+    "Empty after days": "Leeg na dagen",
+    "in seconds": "in seconden",
+    "From": "Van",
+    "Message": "Bericht",
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation"
 }

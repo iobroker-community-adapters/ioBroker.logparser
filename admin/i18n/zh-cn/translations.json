@@ -137,5 +137,10 @@
     "Remove (COMPACT)": "删除（压缩）",
     "How many different JSON tables do you need?": "您需要多少个不同的 JSON 表？",
     "Choose the format of the date in the tables (e.g. #DD.MM.# hh:mm)": "选择表格中日期的格式（例如#DD.MM.# hh:mm）",
-    "Empty after days": "几天后空"
+    "Empty after days": "几天后空",
+    "in seconds": "以秒为单位",
+    "From": "来源",
+    "Message": "消息",
+    "🇬🇧 English Documentation": "🇬🇧 English Documentation",
+    "🇩🇪 Deutsche Dokumentation": "🇩🇪 Deutsche Dokumentation"
 }
