@@ -8,10 +8,6 @@
 node_modules
 nbproject
 
-# Build output, see "nogit" in io-package.json
-build/
-*.tsbuildinfo
-
 # npm package files
 iobroker.*.tgz
 
