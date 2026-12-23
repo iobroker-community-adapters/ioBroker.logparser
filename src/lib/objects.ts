@@ -40,6 +40,7 @@ export function getStateDefinitions(filterNames: string[], visTables: number): S
             jsonState(`${path}.json`, 'JSON'),
             countState(`${path}.jsonCount`, 'Number of log lines in json'),
             buttonState(`${path}.emptyJson`, 'Empty the json state'),
+            buttonState(`${path}.exportTxt`, 'Export the log lines to a text file'),
             timeState(`${path}.mostRecentLogTime`, 'Date/time of most recent log (timestamp)'),
         );
     }
@@ -70,6 +71,7 @@ export function getStateDefinitions(filterNames: string[], visTables: number): S
             countState(`${path}.jsonCount`, 'Number of log lines in json of selection'),
             timeState(`${path}.mostRecentLogTime`, 'Date/time of most recent log of selection'),
             buttonState(`${path}.emptyJson`, 'Empty the json state of selection'),
+            buttonState(`${path}.exportTxt`, 'Export the log lines of selection to a text file'),
         );
     }
 

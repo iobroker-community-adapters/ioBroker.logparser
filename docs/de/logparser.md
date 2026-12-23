@@ -73,6 +73,19 @@ Hier ist ein VIS-Beispielprojekt, welches in VIS importiert werden kann: [vis-pr
 
 # Weitere Funktionen
 
+## Logs als Textdatei exportieren
+
+Mit diesen Datenpunkten (Rolle "button") lassen sich die gesammelten Logs als Textdatei speichern, z.B. über einen Button in VIS:
+
+| **Datenpunkt** | **Datei** |
+|---|---|
+| `logparser.0.filters.<Name>.exportTxt` | `logparser.0/filters/<Name>.txt` |
+| `logparser.0.visualization.table0.exportTxt` | `logparser.0/visualization/table0.txt` (der gerade ausgewählte Filter) |
+
+Die Datei liegt in der Dateiablage von ioBroker. Im Admin findest du sie unter "Dateien", über den Web-Adapter ist sie z.B. unter `http://<IP>:8082/logparser.0/filters/<Name>.txt` erreichbar. Jeder Export überschreibt die vorherige Datei. Die Zeichen `/ : | # % &` im Namen werden durch `_` ersetzt.
+
+Die Datei enthält alle Logs, die der Filter gerade gespeichert hat, höchstens also die eingestellte maximale Anzahl. Anders als in den Tabellen steht der älteste Eintrag oben, und das Datum ist immer vollständig: `2026-12-23 14:05:12.345 - warn: hm-rpc.0 Meldung`.
+
 ## Manipulation der JSON-Spalteninhalte durch Log
 
 Es gibt die Möglichkeit, über JavaScript, Blockly, etc. Logs abzusetzen und dabei zu beeinflussen, welcher Inhalt in die Spalten 'date','severity','from','message' der JSON-Tabellen gesetzt wird.

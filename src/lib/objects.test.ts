@@ -11,6 +11,7 @@ describe('getStateDefinitions', () => {
                 'filters.Info.json',
                 'filters.Info.jsonCount',
                 'filters.Info.emptyJson',
+                'filters.Info.exportTxt',
                 'filters.Info.mostRecentLogTime',
                 'emptyAllJson',
                 'forceUpdate',
@@ -20,6 +21,7 @@ describe('getStateDefinitions', () => {
                 'visualization.table0.jsonCount',
                 'visualization.table0.mostRecentLogTime',
                 'visualization.table0.emptyJson',
+                'visualization.table0.exportTxt',
             ],
         );
     });

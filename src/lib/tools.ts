@@ -1,3 +1,5 @@
+import type { JsonLogEntry } from './types';
+
 /** Result of {@link stringConfigListToArray} */
 export interface RegexList {
     /** All valid expressions */
@@ -235,4 +237,33 @@ export function parseTime(time: string | undefined, emptyValue: number): number 
 export function isInTimeSpan(date: Date, from: number, to: number): boolean {
     const minute = date.getHours() * 60 + date.getMinutes();
     return from <= to ? minute >= from && minute <= to : minute >= from || minute <= to;
+}
+
+/**
+ * Converts collected log lines to the content of a text file, the oldest first like in the log files of ioBroker
+ *
+ * @param logs - the log lines, the newest first
+ * @returns lines like "2026-12-23 14:05:12.345 - warn: hm-rpc.0 The message"
+ */
+export function logsToText(logs: JsonLogEntry[]): string {
+    return logs
+        .map(entry => {
+            const [severity, from, message] = [entry.severity, entry.from, entry.message].map(text =>
+                String(text ?? '')
+                    .replace(/^<span class='log[^']*'>([\s\S]*)<\/span>$/, '$1') // CSS classes of the settings
+                    .replace(/\s+/g, ' '),
+            );
+            return `${dateToLocalIsoString(new Date(entry.ts)).replace('T', ' ')} - ${severity}: ${from} ${message}\n`;
+        })
+        .reverse()
+        .join('');
+}
+
+/**
+ * Builds the name of the text file for the export of a filter
+ *
+ * @param filterName - name of the filter. It may contain characters which are not possible in file names or URLs.
+ */
+export function getFilterFileName(filterName: string): string {
+    return `filters/${filterName.replace(/[/:|#%&]/g, '_')}.txt`;
 }

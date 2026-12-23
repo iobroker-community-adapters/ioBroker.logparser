@@ -3,11 +3,13 @@ import { getStateDefinitions } from './lib/objects';
 import {
     convertRegexpString,
     dateToLocalIsoString,
+    getFilterFileName,
     getMergeNumber,
     isInTimeSpan,
     isLikeEmpty,
     isPurgeDay,
     isWildcard,
+    logsToText,
     parseTime,
     removePid,
     removeScriptPath,
@@ -107,11 +109,13 @@ class LogParser extends utils.Adapter {
         this.log.debug('Subscribing to new logs coming in from all adapters.');
 
         await this.subscribeStatesAsync('filters*.emptyJson');
+        await this.subscribeStatesAsync('filters*.exportTxt');
         await this.subscribeStatesAsync('emptyAllJson');
         await this.subscribeStatesAsync('forceUpdate');
         if (this.config.visTables > 0) {
             await this.subscribeStatesAsync('visualization.table*.selection');
             await this.subscribeStatesAsync('visualization.table*.emptyJson');
+            await this.subscribeStatesAsync('visualization.table*.exportTxt');
         }
         this.log.debug('Subscribing to certain adapter states.');
 
@@ -657,6 +661,25 @@ class LogParser extends utils.Adapter {
     }
 
     /**
+     * Writes the collected logs of a filter to a text file in the file storage of the instance
+     *
+     * @param filterName - name of the filter
+     * @param fileName - path of the file, an existing file is overwritten
+     * @returns true if the file was written
+     */
+    private async exportLogs(filterName: string, fileName: string): Promise<boolean> {
+        const logs = this.allLogs[filterName];
+        try {
+            await this.writeFileAsync(this.namespace, fileName, logsToText(logs));
+            this.log.info(`Filter ${filterName}: ${logs.length} log lines exported to ${this.namespace}/${fileName}`);
+            return true;
+        } catch (error) {
+            this.log.error(`Filter ${filterName}: cannot write ${this.namespace}/${fileName}: ${error.message}`);
+            return false;
+        }
+    }
+
+    /**
      * Is called if a subscribed state changes
      *
      * @param id - state ID
@@ -684,6 +707,10 @@ class LogParser extends utils.Adapter {
         } else if (group === 'filters' && command === 'emptyJson') {
             await this.emptyJson(name);
             await this.setStateChangedAsync(id, { val: false, ack: true });
+        } else if (group === 'filters' && command === 'exportTxt') {
+            if (this.activeFilters.includes(name) && (await this.exportLogs(name, getFilterFileName(name)))) {
+                await this.setStateChangedAsync(id, { val: false, ack: true });
+            }
         } else if (group === 'visualization' && command === 'selection') {
             const filterName = String(state.val);
             const tableNum = name.match(/\d+$/);
@@ -697,6 +724,14 @@ class LogParser extends utils.Adapter {
             const filterName = String(selection?.val);
             if (this.activeFilters.includes(filterName)) {
                 await this.emptyJson(filterName);
+                await this.setStateChangedAsync(id, { val: false, ack: true });
+            }
+        } else if (group === 'visualization' && command === 'exportTxt') {
+            const selection = await this.getStateAsync(`visualization.${name}.selection`);
+            const filterName = String(selection?.val);
+            if (!this.activeFilters.includes(filterName)) {
+                this.log.warn(`Nothing exported, as no filter is selected in visualization.${name}.selection`);
+            } else if (await this.exportLogs(filterName, `visualization/${name}.txt`)) {
                 await this.setStateChangedAsync(id, { val: false, ack: true });
             }
         }

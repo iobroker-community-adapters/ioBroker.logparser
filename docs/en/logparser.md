@@ -67,6 +67,19 @@ Please note that you will also need the [Material Design Widgets](https://github
 
 # Further functions
 
+## Export logs to a text file
+
+These states (role "button") save the collected logs to a text file, e.g. with a button in VIS:
+
+| **State** | **File** |
+|---|---|
+| `logparser.0.filters.<name>.exportTxt` | `logparser.0/filters/<name>.txt` |
+| `logparser.0.visualization.table0.exportTxt` | `logparser.0/visualization/table0.txt` (the currently selected filter) |
+
+The file is written to the file storage of ioBroker. In admin you find it in the tab "Files", with the web adapter it is available at e.g. `http://<IP>:8082/logparser.0/filters/<name>.txt`. Every export overwrites the previous file. The characters `/ : | # % &` in the name are replaced by `_`.
+
+The file contains all logs which the filter has currently stored, so not more than the configured maximum number. Other than in the tables, the oldest entry is on top and the date is always complete: `2026-12-23 14:05:12.345 - warn: hm-rpc.0 message`.
+
 ## Manipulation of the JSON column contents by log
 
 This adapter provides the possibility to use JavaScript, Blockly, etc. and influence which content is placed in the log columns 'date', 'severity', 'from', 'message' of the JSON tables.

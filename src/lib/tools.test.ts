@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import {
     convertRegexpString,
     dateToLocalIsoString,
+    getFilterFileName,
     getMergeNumber,
     isInTimeSpan,
     isLikeEmpty,
     isPurgeDay,
     isWildcard,
+    logsToText,
     parseTime,
     removePid,
     removeScriptPath,
@@ -209,5 +211,35 @@ describe('isInTimeSpan', () => {
         assert.equal(check('23:59:59', '', ''), true);
         assert.equal(check('07:00:00', '', '06:00'), false);
         assert.equal(check('07:00:00', '06:00', ''), true);
+    });
+});
+
+describe('logsToText', () => {
+    const ts = new Date(2026, 11, 23, 14, 5, 6, 789).getTime();
+
+    it('writes one line per log, the oldest first', () => {
+        assert.equal(
+            logsToText([
+                { date: 'Today', severity: 'warn', from: 'b.0', message: 'second', ts: ts + 1000 },
+                { date: 'Today', severity: 'info', from: 'a.0', message: 'first', ts },
+            ]),
+            '2026-12-23 14:05:06.789 - info: a.0 first\n2026-12-23 14:05:07.789 - warn: b.0 second\n',
+        );
+        assert.equal(logsToText([]), '');
+    });
+    it('removes the CSS classes, but no other HTML', () => {
+        const severity = "<span class='logError logSeverity'>error</span>";
+        const message = "<span class='logError logMessage'>tag <b>x</b>\n<span>y</span></span>";
+        assert.equal(
+            logsToText([{ severity, from: 'a.0', message, ts }]),
+            '2026-12-23 14:05:06.789 - error: a.0 tag <b>x</b> <span>y</span>\n',
+        );
+    });
+});
+
+describe('getFilterFileName', () => {
+    it('replaces characters which are not possible in file names or URLs', () => {
+        assert.equal(getFilterFileName('WarnAndError'), 'filters/WarnAndError.txt');
+        assert.equal(getFilterFileName('../a:b#ä'), 'filters/.._a_b_ä.txt');
     });
 });
