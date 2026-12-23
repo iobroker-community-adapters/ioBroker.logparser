@@ -145,7 +145,6 @@
     "mode": "daemon",
     "type": "logic",
     "compact": true,
-    "nogit": true,
     "tier": 2,
     "connectionType": "local",
     "dataSource": "poll",

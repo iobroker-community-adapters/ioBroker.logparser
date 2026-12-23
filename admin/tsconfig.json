@@ -26,19 +26,24 @@
         // "noUnusedParameters": true,
 
         // Consider targeting es2017 or higher if you require the new NodeJS 8+ features
-        "target": "es2017"
+        "target": "es2017",
+
     },
     "include": [
         "**/*.js",
         "**/*.d.ts",
-        "../../iobroker.admin/www/lib/js/jquery-3.2.1.min.js",
-        "../../iobroker.admin/www/lib/js/socket.io.js",
-        "../../iobroker.admin/www/lib/js/materialize.js",
-        "../../iobroker.admin/www/js/adapter-settings.js",
-        "../../iobroker.admin/www/js/translate.js"
+		"../../iobroker.admin/www/lib/js/jquery-3.2.1.min.js",
+		"../../iobroker.admin/www/lib/js/socket.io.js",
+		"../../iobroker.admin/www/lib/js/materialize.js",
+		"../../iobroker.admin/www/js/adapter-settings.js",
+		"../../iobroker.admin/www/js/translate.js"
     ],
     "exclude": [
         "node_modules/**",
         "admin/**"
-    ]
+    ],
+
+	
 }
+
+
