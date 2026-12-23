@@ -47,6 +47,8 @@ In the columns _Whitelist AND_, _Whitelist OR_, _Blacklist_, and _Clean_, both n
 If one of these phrases/terms is contained in a log line, then the log entry is ignored by this adapter, regardless of what is set in the parser rules (filter). Both string and regex are allowed. If string: it is checked for partial match, i.e. if you enter e.g. "echo", then every log line containing "echo" will be filtered out, also e.g. "Command sent to echo in kitchen".
 Please place regex between `/` and `/`, so that the adapter recognizes if it is a regexp.
 
+With "Time from" and "Time to" (format `hh:mm`) an entry is only used during this time, for example if a device reports errors every night between 02:00 and 02:15. Outside of this time the message is processed as usual. Both minutes belong to the time span. If "to" is before "from", the time span goes past midnight (e.g. 22:00 to 06:00). If only one field is filled in, the entry is used from or until this time. If both are empty, it is always used.
+
 In the column "Comment" you can comment/explain the respective entry as you like, for example so that you can later understand why you have set this blacklist entry.
 
 ## Tab "Expert Settings"
@@ -64,6 +66,19 @@ Please note that you will also need the [Material Design Widgets](https://github
 ![main.jpg](img/visintro.gif)
 
 # Further functions
+
+## Export logs to a text file
+
+These states (role "button") save the collected logs to a text file, e.g. with a button in VIS:
+
+| **State** | **File** |
+|---|---|
+| `logparser.0.filters.<name>.exportTxt` | `logparser.0/filters/<name>.txt` |
+| `logparser.0.visualization.table0.exportTxt` | `logparser.0/visualization/table0.txt` (the currently selected filter) |
+
+The file is written to the file storage of ioBroker. In admin you find it in the tab "Files", with the web adapter it is available at e.g. `http://<IP>:8082/logparser.0/filters/<name>.txt`. Every export overwrites the previous file. The characters `/ : | # % &` in the name are replaced by `_`.
+
+The file contains all logs which the filter has currently stored, so not more than the configured maximum number. Other than in the tables, the oldest entry is on top and the date is always complete: `2026-12-23 14:05:12.345 - warn: hm-rpc.0 message`.
 
 ## Manipulation of the JSON column contents by log
 

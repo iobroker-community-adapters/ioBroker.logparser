@@ -80,6 +80,14 @@ Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.19.0 now
+- (GermanBluefox) Missing translations in the configuration dialog have been added
+- (GermanBluefox) The adapter can only be installed from npm now, no longer directly from GitHub
+- (GermanBluefox) Fixed a crash caused by log messages with invalid JSON between `##{` and `}##`
+- (GermanBluefox) Fixed a crash when merging messages if the merge text of the settings contains no `#`
+- (crunchip77/GermanBluefox) Option "Remove only script.js" no longer truncates messages which contain a dot [#352](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/352)
+- (GermanBluefox) Entries of the global blacklist can be limited to a time of day [#196](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/196)
+- (GermanBluefox) The logs of a filter can be exported to a text file with the new states `exportTxt` [#18](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/18)
+- (GermanBluefox) Emptying logs after some days stops now together with the instance
 
 <!--
     Placeholder for the next version (at the beginning of the line):

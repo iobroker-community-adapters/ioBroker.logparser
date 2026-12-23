@@ -658,13 +658,33 @@
 							"type": "text",
 							"title": "Blacklist expressions",
 							"attr": "item",
-							"width": "40%"
+							"width": "35%"
+						},
+						{
+							"type": "text",
+							"title": "Time from",
+							"attr": "timeFrom",
+							"width": "10%",
+							"placeholder": "hh:mm",
+							"tooltip": "Ignore the message only during this time. Empty: always",
+							"validator": "!data.timeFrom || /^([01]?\\d|2[0-3]):[0-5]\\d$/.test(data.timeFrom.trim())",
+							"validatorErrorText": "Use the format hh:mm"
+						},
+						{
+							"type": "text",
+							"title": "Time to",
+							"attr": "timeTo",
+							"width": "10%",
+							"placeholder": "hh:mm",
+							"tooltip": "Ignore the message only during this time. Empty: always",
+							"validator": "!data.timeTo || /^([01]?\\d|2[0-3]):[0-5]\\d$/.test(data.timeTo.trim())",
+							"validatorErrorText": "Use the format hh:mm"
 						},
 						{
 							"type": "text",
 							"title": "Comment",
 							"attr": "comment",
-							"width": "40%"
+							"width": "30%"
 						}
 					]
 				}

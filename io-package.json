@@ -145,6 +145,7 @@
     "mode": "daemon",
     "type": "logic",
     "compact": true,
+    "nogit": true,
     "tier": 2,
     "connectionType": "local",
     "dataSource": "poll",
@@ -336,5 +337,27 @@
     ]
   },
   "objects": [],
-  "instanceObjects": []
+  "instanceObjects": [
+    {
+      "_id": "",
+      "type": "meta",
+      "common": {
+        "name": {
+          "en": "Exported log files",
+          "de": "Exportierte Logdateien",
+          "ru": "Экспортированные файлы журналов",
+          "pt": "Ficheiros de registo exportados",
+          "nl": "Geëxporteerde logbestanden",
+          "fr": "Fichiers journaux exportés",
+          "it": "File di log esportati",
+          "es": "Archivos de registro exportados",
+          "pl": "Wyeksportowane pliki dziennika",
+          "uk": "Експортовані файли журналів",
+          "zh-cn": "导出的日志文件"
+        },
+        "type": "meta.folder"
+      },
+      "native": {}
+    }
+  ]
 }
