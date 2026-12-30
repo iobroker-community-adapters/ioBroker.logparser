@@ -84,3 +84,16 @@ export interface StateDefinition {
     /** Common part of the object */
     common: ioBroker.StateCommon;
 }
+
+/** Definition of a folder or channel above the states */
+export interface ParentObjectDefinition {
+    /** ID without namespace */
+    id: string;
+    /** Object type */
+    type: 'channel' | 'folder';
+    /** Common part of the object */
+    common: {
+        /** Display name */
+        name: string;
+    };
+}

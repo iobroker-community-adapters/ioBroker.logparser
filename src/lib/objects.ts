@@ -1,4 +1,4 @@
-import type { StateDefinition } from './types';
+import type { ParentObjectDefinition, StateDefinition } from './types';
 
 function jsonState(id: string, name: string): StateDefinition {
     return { id, force: false, common: { name, type: 'string', read: true, write: false, role: 'json', def: '[]' } };
@@ -76,4 +76,30 @@ export function getStateDefinitions(filterNames: string[], visTables: number): S
     }
 
     return states;
+}
+
+/**
+ * Builds the folder and channel objects that must exist above the states
+ *
+ * @param filterNames - names of the active parser rules
+ * @param visTables - number of the visualization tables
+ */
+export function getParentObjectDefinitions(filterNames: string[], visTables: number): ParentObjectDefinition[] {
+    const parents: ParentObjectDefinition[] = [];
+
+    if (filterNames.length > 0) {
+        parents.push({ id: 'filters', type: 'folder', common: { name: 'Filters' } });
+        for (const name of filterNames) {
+            parents.push({ id: `filters.${name}`, type: 'channel', common: { name } });
+        }
+    }
+
+    if (visTables > 0) {
+        parents.push({ id: 'visualization', type: 'folder', common: { name: 'Visualization' } });
+        for (let i = 0; i < visTables; i++) {
+            parents.push({ id: `visualization.table${i}`, type: 'channel', common: { name: `table${i}` } });
+        }
+    }
+
+    return parents;
 }
