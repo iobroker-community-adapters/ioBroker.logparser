@@ -1,5 +1,5 @@
 import * as utils from '@iobroker/adapter-core';
-import { getStateDefinitions } from './lib/objects';
+import { getParentObjectDefinitions, getStateDefinitions } from './lib/objects';
 import {
     convertRegexpString,
     dateToLocalIsoString,
@@ -603,8 +603,14 @@ class LogParser extends utils.Adapter {
      * Creates the needed objects and deletes the ones which are no longer used
      */
     private async syncObjects(): Promise<void> {
+        const parents = getParentObjectDefinitions(this.activeFilters, this.config.visTables);
         const states = getStateDefinitions(this.activeFilters, this.config.visTables);
         const usedIds = new Set(states.map(state => `${this.namespace}.${state.id}`));
+        const usedParentIds = new Set(parents.map(parent => `${this.namespace}.${parent.id}`));
+
+        for (const { id, type, common } of parents) {
+            await this.setObjectNotExistsAsync(id, { type, common, native: {} });
+        }
 
         for (const { _id: id } of await this.getStatesOfAsync()) {
             if (!usedIds.has(id)) {
@@ -620,6 +626,22 @@ class LogParser extends utils.Adapter {
             } else {
                 await this.setObjectNotExistsAsync(id, obj);
             }
+        }
+
+        const adapterObjects = await this.getAdapterObjectsAsync();
+        const unusedParents = Object.values(adapterObjects)
+            .filter(
+                obj =>
+                    (obj.type === 'channel' || obj.type === 'folder') &&
+                    (obj._id.startsWith(`${this.namespace}.filters`) ||
+                        obj._id.startsWith(`${this.namespace}.visualization`)) &&
+                    !usedParentIds.has(obj._id),
+            )
+            .sort((a, b) => b._id.length - a._id.length);
+
+        for (const obj of unusedParents) {
+            this.log.info(`Delete object [${obj._id}], since it is no longer used.`);
+            await this.delObjectAsync(obj._id);
         }
     }
 

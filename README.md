@@ -80,6 +80,7 @@ Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.22.2 now
+- (crunchip77) Parent folders and channels of the filter and visualization states are created [#457](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/457)
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**

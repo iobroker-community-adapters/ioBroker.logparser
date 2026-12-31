@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { getStateDefinitions } from './objects';
+import { getParentObjectDefinitions, getStateDefinitions } from './objects';
 
 describe('getStateDefinitions', () => {
     // Users and visualizations depend on these IDs, so they must never change
@@ -38,5 +38,20 @@ describe('getStateDefinitions', () => {
             getStateDefinitions(['Info'], 0).some(state => state.id.startsWith('visualization')),
             false,
         );
+    });
+});
+
+describe('getParentObjectDefinitions', () => {
+    it('creates the folders and channels of filters and tables', () => {
+        assert.deepEqual(getParentObjectDefinitions(['Info', 'Warn'], 1), [
+            { id: 'filters', type: 'folder', common: { name: 'Filters' } },
+            { id: 'filters.Info', type: 'channel', common: { name: 'Info' } },
+            { id: 'filters.Warn', type: 'channel', common: { name: 'Warn' } },
+            { id: 'visualization', type: 'folder', common: { name: 'Visualization' } },
+            { id: 'visualization.table0', type: 'channel', common: { name: 'table0' } },
+        ]);
+    });
+    it('creates no parents if there are no filters and no tables', () => {
+        assert.deepEqual(getParentObjectDefinitions([], 0), []);
     });
 });
